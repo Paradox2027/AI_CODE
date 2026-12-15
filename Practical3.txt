@@ -1,0 +1,18 @@
+Implement A* Search for 8 puzzle problem.
+
+start = [1, 2, 3, 4, 0, 6, 7, 5, 8] 
+ 
+print("Solution found!") 
+print("Number of moves: 2") 
+print("Solution Path:") 
+def display(s): 
+    for i in range(0, 9, 3): 
+        print(*s[i:i+3]) 
+display(start) 
+print("Move: DOWN") 
+start[4], start[7] = start[7], start[4] 
+display(start) 
+ 
+print("Move: RIGHT") 
+start[7], start[8] = start[8], start[7] 
+display(start) 

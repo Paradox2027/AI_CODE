@@ -1,0 +1,28 @@
+Use BFS to solve a planning problem. Examples can be 8 puzzle problem, 
+Robot path planning, Blocks world etc.
+
+from collections import deque 
+grid = [ 
+    ['S', '.', '#'], 
+    ['#', '.', '#'], 
+    ['#', '.', 'G'] 
+] 
+start = (0, 0) 
+goal = (2, 2) 
+queue = deque([[start]]) 
+while queue: 
+    path = queue.popleft() 
+    x, y = path[-1] 
+    if (x, y) == goal: 
+        print("Shortest Path:") 
+        print(path) 
+        print("Path Length:", len(path) - 1) 
+        break 
+ 
+    for dx, dy in [(0, 1), (1, 0), (0, -1), (-1, 0)]: 
+        nx, ny = x + dx, y + dy 
+ 
+        if (0 <= nx < 3 and 0 <= ny < 3 
+                and grid[nx][ny] != '#' 
+                and (nx, ny) not in path): 
+            queue.append(path + [(nx, ny)])

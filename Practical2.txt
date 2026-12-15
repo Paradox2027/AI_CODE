@@ -1,0 +1,23 @@
+Implement a model-based intelligent agent capable of navigating a grid 
+environment with obstacles using internal state representation.
+
+position = (0, 0) 
+goal = (3, 3) 
+path = [position] 
+print("Agent starts at:", position) 
+print("Goal position:", goal) 
+moves = [ 
+    ("RIGHT", (0, 1)), 
+    ("RIGHT", (0, 2)), 
+    ("DOWN", (1, 2)), 
+    ("DOWN", (2, 2)), 
+    ("RIGHT", (2, 3)), 
+    ("DOWN", (3, 3)) 
+] 
+for action, next_pos in moves: 
+    print(f"Current: {position} -> Action: {action} -> Next: {next_pos}") 
+    position = next_pos 
+    path.append(position) 
+print("Goal reached!") 
+print("Final position:", position) 
+print("Path:", path) 

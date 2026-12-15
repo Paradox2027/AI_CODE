@@ -1,0 +1,31 @@
+Implement Backtracking search to solve the 8-Queens constraint satisfaction problem.
+
+def solve(board, row): 
+    if row == 8: 
+        return True 
+ 
+    for col in range(8): 
+        safe = True 
+ 
+        for i in range(row): 
+            if board[i] == col or abs(board[i] - col) == abs(i - row): 
+                safe = False 
+                break 
+ 
+        if safe: 
+            board[row] = col 
+ 
+            if solve(board, row + 1): 
+                return True 
+ 
+    return False 
+ 
+ 
+board = [-1] * 8 
+solve(board, 0) 
+ 
+print("Solution:") 
+for i in range(8): 
+    row = [0] * 8 
+    row[board[i]] = 1 
+    print(row)

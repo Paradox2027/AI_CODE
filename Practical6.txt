@@ -1,0 +1,30 @@
+Use DFS for problem solving. Examples can be water jug problem, 
+Missionaries and Cannibals, maze solving, blocks world etc.
+
+def dfs(a, b, goal, path): 
+    if (a, b) in path: 
+        return None 
+    path.append((a, b)) 
+ 
+    if a == goal or b == goal: 
+        return path 
+    moves = [ 
+        (a, 0), 
+        (0, b), 
+        (3, b), 
+        (a, 3), 
+        (max(0, a - (3-b)), min(3, a+b)), 
+        (min(4, a+b), max(0, b - (4-a))) 
+    ] 
+    for x, y in moves: 
+        result = dfs(x, y, goal, path.copy()) 
+        if result: 
+            return result 
+    return None 
+solution = dfs(0, 0, 2, []) 
+if solution: 
+    print("Solution Path:") 
+    for state in solution: 
+        print(state) 
+else: 
+    print("No solution found") 
